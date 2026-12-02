@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b121a">
+    <meta name="description" content="An interactive playground for bokeh-light, a tiny JavaScript library for soft, randomized light effects.">
+    <title>Bokeh — a little light, a little out of focus.</title>
+    <link rel="stylesheet" href="./demo/style.css">
+  </head>
+  <body>
+    <div id="background" class="page-background" aria-hidden="true"></div>
+    <div class="app">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Bokeh home">
+          <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>bokeh<span class="brand-period">.</span></a>
+        <span class="header-label">A LIGHT EFFECT LIBRARY</span>
+        <a class="source-link" href="./bokeh.js" download="bokeh.js"><svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Get the library<span class="version">v1.0</span></a>
+      </header>
+
+      <main>
+        <section class="playground" aria-label="Bokeh playground">
+          <div class="preview-column">
+            <div id="preview" class="preview" role="region" aria-label="Page background with bokeh lights in the Aurora palette">
+              <div class="preview-caption"><span class="preview-word">Keep<br>calm<br>and be<br>unfocused</span></div>
+            </div>
+          </div>
+
+          <aside class="controls" aria-label="Effect settings">
+            <div class="panel-heading"><h2>Make it yours</h2></div>
+            <div class="control-section palette-section"><div class="control-label"><span>Color palette</span><span id="palette-name" class="muted">Aurora</span></div><div id="palette-buttons" class="palette-buttons"></div><div id="color-swatches" class="color-swatches"></div><div class="custom-colors"><label for="custom-colors">Your colors <span class="optional">/ hex, comma-separated</span></label><div class="color-input-row"><input id="custom-colors" type="text" value="#74efce, #4ebbd5, #efaa78, #ed738b" spellcheck="false" aria-describedby="color-error"><button id="apply-colors" aria-label="Apply custom colors">Apply</button></div><p id="color-error" class="error-message" role="alert" hidden></p></div></div>
+
+            <div class="control-section sliders">
+              <div class="slider-control"><div class="control-label"><label for="count">Light count</label><output id="count-value" for="count">50</output></div><input id="count" type="range" min="10" max="150" value="50"></div>
+              <div class="slider-control"><div class="control-label"><label for="size">Light size</label><output id="size-value" for="size">60</output></div><input id="size" type="range" min="15" max="120" value="60"></div>
+              <div class="slider-control"><div class="control-label"><label for="depth">Depth</label><output id="depth-value" for="depth">80%</output></div><input id="depth" type="range" min="0" max="100" value="80"></div>
+              <div class="slider-control"><div class="control-label"><label for="blur">Softness</label><output id="blur-value" for="blur">55%</output></div><input id="blur" type="range" min="0" max="100" value="55"></div>
+              <div class="slider-control"><div class="control-label"><label for="lifetime">Dot lifetime</label><output id="lifetime-value" for="lifetime">10–30 s</output></div><input id="lifetime" type="range" min="6" max="90" value="30" aria-describedby="lifetime-hint"></div>
+              <div class="slider-control"><div class="control-label"><label for="speed">Drift speed</label><output id="speed-value" for="speed">0.5×</output></div><input id="speed" type="range" min="0" max="200" value="50"></div>
+              <div class="slider-control"><div class="control-label"><label for="shimmer-speed">Shimmer speed</label><output id="shimmer-speed-value" for="shimmer-speed">0.5×</output></div><input id="shimmer-speed" type="range" min="0" max="200" value="50" aria-describedby="shimmer-hint"></div>
+              <div class="slider-control"><div class="control-label"><label for="fps">Frame rate limit</label><output id="fps-value" for="fps">40 FPS</output></div><input id="fps" type="range" min="1" max="60" step="1" value="40"></div>
+            </div>
+            <div class="settings-actions">
+              <button id="pause" class="button-plain playback-toggle">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg>
+                <span>Pause</span>
+              </button>
+              <button id="regenerate" class="regenerate" aria-label="Shuffle the lights">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m14 3 3 3-3 3M3 6h3c4 0 4 8 8 8h3M14 11l3 3-3 3M3 14h3c1.6 0 2.6-1.3 3.5-3M11 8c.8-1.2 1.7-2 3-2h3"/></svg>
+                Shuffle <span>R</span>
+              </button>
+              <button id="reset" class="reset-button">Reset</button>
+            </div>
+            <p class="panel-footnote">A new composition. A fresh perspective.</p>
+          </aside>
+        </section>
+
+        <section class="integration" aria-label="Library usage"><div class="integration-copy"><span class="eyebrow">SMALL LIBRARY. SOFT LANDING.</span><h2>A few lines.<br>All the atmosphere.</h2><p>Drop it into any project. Bring your colors.<br>Let the light do the rest.</p><div class="library-facts"><span>Zero dependencies</span><span>Canvas powered</span><span>Responsive</span></div><a class="docs-link" href="./README.md">Read the documentation <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H4v14h12V9m-6-6h7v7m0-7-8 8"/></svg></a></div><div class="code-card"><div class="code-header"><span><span class="file-icon" aria-hidden="true">{ }</span> your-next-project.html</span><button id="copy" aria-label="Copy example code"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="10" rx="1.5"/><path d="M12 7V3H3v10h4"/></svg><span>Copy code</span></button></div><pre><code id="code-example"></code></pre></div></section>
+      </main>
+      <footer><a class="footer-brand" href="./index.html">bokeh.</a><span>A small experiment in beautiful imperfection.</span><span>Built for the web. Made for the feeling.</span></footer>
+    </div>
+    <div id="toast" role="status" class="toast"></div>
+    <script src="./bokeh.js"></script>
+    <script src="./demo/demo.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "bokeh-light",
+  "version": "1.0.0",
+  "description": "A tiny, dependency-free canvas bokeh effect with randomized lights, depth, and color palettes.",
+  "type": "module",
+  "main": "./src/bokeh.js",
+  "exports": "./src/bokeh.js",
+  "files": ["src", "bokeh.js", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test",
+    "check": "node --check src/bokeh.js && node --check bokeh.js && node --check demo/demo.js && node --check scripts/build.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}
