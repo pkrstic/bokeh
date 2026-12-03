@@ -2,6 +2,8 @@
 
 A dependency-free JavaScript library that paints gently drifting bokeh lights on a transparent canvas. Every composition has a random number of lights, random positions, randomized depth, and colors sampled from your palette.
 
+**[Try the live demo](https://pkrstic.github.io/bokeh/)**
+
 ## Run the demo
 
 Open **index.html** directly in your browser. No server, installation, build step, or internet connection is needed. Keep `bokeh.js` and the `demo/` folder alongside it.
