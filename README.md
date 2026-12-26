@@ -4,6 +4,8 @@ A dependency-free JavaScript library that paints gently drifting bokeh lights on
 
 **[Try the live demo](https://pkrstic.github.io/bokeh/)**
 
+[![Softly blurred bokeh lights in the Aurora palette on a dark background](docs/preview.png)](https://pkrstic.github.io/bokeh/)
+
 ## Run the demo
 
 Open **index.html** directly in your browser. No server, installation, build step, or internet connection is needed. Keep `bokeh.js` and the `demo/` folder alongside it.
